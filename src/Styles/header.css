@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+:root {
+    --primary-color: #11121a;
+    --hover-color: #272832;
+    --accent-color: #3b2a57;
+    --text-color: #c9c9c9;
+}
+.headerContainer {
+    background-color: var(--primary-color);
+    /* min-height: 100dvh; */
+    font-family: "Poppins", sans-serif;
+    color: var(--text-color);
+    overflow: hidden;
+
+}
+nav {
+    background-color: var(--primary-color);
+    border-bottom: 1px solid var(--hover-color);
+}
+nav ul {
+    list-style: none;
+    display: flex;
+}
+nav .home-li {
+    margin-right: auto;
+}
+nav li {
+    display: flex;
+    font-size: 1.25em;
+}
+nav a {
+    display: flex;
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 1em 2em;
+    transition: background-color 150ms ease;
+}
+nav a:hover { /*itt van egy hiba*/
+    background-color: var(--hover-color);
+}
+nav a.activeLink {
+    border-bottom: 2px solid var(--accent-color);
+}
+nav li.accentLink {
+    background-image: linear-gradient(var(--accent-color));
+    background-clip: content-box, padding-box; /*itt van egy hiba*/
+}
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+#openSidebarButton {
+    display: none;
+    background: none;
+    border: none;
+    padding: 1em;
+    margin-left: auto;
+    cursor: pointer;
+}
+#closeSidebarButton {
+    background: none;
+    display: none;
+    border: none;
+    padding: 1em;
+    cursor: pointer;
+    margin-left: auto;
+}
+#overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: none;
+}
+#main {
+    padding: 2em;
+    color: var(--text-color);
+}
+@media screen and (max-width: 700px) {
+    nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: min(15em, 100%);
+        z-index: 10;
+        border-left: 1px solid var(--hover-color);
+        transition: right 300ms ease-out;
+    }
+    #openSidebarButton {
+        display: block;
+    }
+    #closeSidebarButton {
+        display: block;
+    }
+    nav.show {
+        right: 0;
+        display: block;
+    }
+    nav.show ~ #overlay {
+        display: block;
+    }
+    nav.hide {
+        right: -100%;
+        display: none;
+    }
+    nav ul {
+        flex-direction: column;
+        height: 100%;
+    }
+    nav a {
+        width: 100%;
+    }
+    nav a.activeLink {
+        border-bottom: none;
+    }
+    nav .homeLi {
+        margin-right: unset;
+    }
+}

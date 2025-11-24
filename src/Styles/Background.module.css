@@ -1,0 +1,36 @@
+html,body{
+    margin:0;
+    height:100%;
+}
+
+.smoothGradient{
+    width:100vw;
+    height:100vh;
+    z-index: -10;
+    position: fixed;
+
+    background:
+        radial-gradient(circle at 70% 25%,
+            rgba(230,110,255,0.45) 0%,
+            transparent 55%
+        ),
+
+        radial-gradient(circle at 35% 78%,
+            rgba(90,220,255,0.28) 0%,
+            transparent 60%
+        ),
+
+        radial-gradient(circle at 55% 55%,
+            rgba(180,80,255,0.20) 0%,
+            transparent 65%
+        ),
+
+        linear-gradient(180deg,
+            #080a1d 0%,
+            #1a0f33 40%,
+            #07061a 100%
+        );
+
+    background-blend-mode: screen, screen, screen, normal;
+    background-size: cover;
+}
